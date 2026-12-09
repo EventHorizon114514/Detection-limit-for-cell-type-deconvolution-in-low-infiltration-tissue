@@ -1,0 +1,24 @@
+{
+ "reference_gradient": "validation\\t4_out\\t4_gradient_LSC.csv",
+ "reference_pstar": "validation\\t4_out\\t4_pstar_cells.csv",
+ "reference_checklist": "validation\\toolkit_checklist.csv",
+ "note": "T1/T3 use the copies shipped in validation/; T2/T4 need the archived mixture caches and are skipped unless --archive is given.",
+ "n_groups_compared": 468,
+ "n_groups_toolkit": 468,
+ "n_groups_archive": 468,
+ "pstar_max_abs_rel_diff": 8.282039670233498e-13,
+ "pstar_median_abs_rel_diff": 6.130183718712598e-13,
+ "floor_identical": 468,
+ "floor_compared": 468,
+ "checklist_rows": 11,
+ "checklist_identical": 10,
+ "checklist_nan_rows": 1,
+ "checklist_max_abs_diff": 0.0,
+ "t2_rc": 0,
+ "t4_rc": 0,
+ "selftest_assertion_groups": 17,
+ "skipped_blocks": [
+  "T2",
+  "T4"
+ ]
+}

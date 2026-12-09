@@ -1,0 +1,12 @@
+ref,I1,I2,I3,I4,I5,I6,note
+Du 2024 Front Immunol (PMID 38601155),1.0,1.0,,0.0,0.0,0.0,全文明示 relative infiltration abundance（自认相对量）；无组织占比、无下限、无稳定性诊断
+Wang 2026 Front Immunol (PMID 42723774),1.0,,,0.0,0.0,,摘要仅给方向性差异，无数值；口径无法判定
+Jiang 2026 J Inflamm Res (PMID 42117108),1.0,,,0.0,0.0,,付费墙；摘要只给相关系数方向
+Yang 2026 ImmunoTargets Ther (PMID 41531792),1.0,,,0.0,0.0,1.0,摘要给 5 年 ROC AUC（0.747/0.733/0.728）——不确定度仅体现在结局模型，不在比例本身
+Peng 2026 Aging (PMID 42886052),1.0,,,0.0,0.0,,付费墙；'estimated proportions' 措辞，方向性
+Liang 2026 CNS Neurol Disord Drug Targets (PMID 41833049),1.0,,,0.0,0.0,,付费墙；摘要给 102 DEG（q<0.05），无比例数值
+Patanè 2026 ESMO Open (PMID 41850041),1.0,0.0,,0.0,0.0,1.0,定性富集（NK↑、活化小胶质↑）；有 IHC 正交验证（唯一有正交验证者）
+Iluz 2026 Neuro-Oncol Adv (PMID 41969430),1.0,2.0,,0.0,0.0,1.0,唯一报告真组织占比（肿瘤 70%；少突样 43/OPC 样 27/星形样 19/MSC 样 11%）；非免疫、非低浸润
+Zhang 2026 Nat Neurosci (PMID 42135512),,,,,,,非反卷积研究（细胞计数/形态）——不进入评分，作为方法学对照
+陈浩然 2025 苏州大学硕士（肌少症）,1.0,0.0,,0.0,0.0,0.0,正文确认 ImmuCellAI 36 类/23 类显著；图纵轴 'Expression' 量程 0–0.4；全文 35 个 % token 全为试剂浓度
+王朴 2022 中国免疫学杂志（皮肌炎）,1.0,0.0,,0.0,0.0,0.0,CIBERSORT 22 类；图纵轴 'Expression' 量程 0–0.4；3 个 % token 为发病率/MAD

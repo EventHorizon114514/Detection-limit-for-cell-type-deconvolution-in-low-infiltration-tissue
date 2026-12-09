@@ -1,0 +1,9 @@
+build/
+*.egg-info/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+dist/
+*.Rcheck/
+.Rhistory
+.RData

@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the accompanying manuscript as well."
+title: "floorDecon: detection-limit criteria, reference-side violation injection and a reporting checklist for bulk cell-type deconvolution"
+version: 0.2.0
+date-released: "2026-12-06"
+license: MIT
+type: software
+authors:
+  - family-names: "EventHorizon114514"
+repository-code: "https://github.com/EventHorizon114514/Detection-limit-for-cell-type-deconvolution-in-low-infiltration-tissue"
+url: "https://github.com/EventHorizon114514/Detection-limit-for-cell-type-deconvolution-in-low-infiltration-tissue"
+keywords:
+  - cell-type deconvolution
+  - detection limit
+  - bulk RNA-seq
+  - single-nucleus RNA-seq
+  - reproducibility
+preferred-citation:
+  type: article
+  title: "Detection limits of cell-type deconvolution in low-infiltration tissues: a measured floor, an analytic boundary, and what actually moves them"
+  authors:
+    - family-names: "EventHorizon114514"
+  year: 2026
+  status: submitted
