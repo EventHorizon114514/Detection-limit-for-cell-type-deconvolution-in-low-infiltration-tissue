@@ -1,5 +1,5 @@
 """floorDecon — detection-limit criteria, reference-side violation injection and a reporting
-checklist for bulk cell-type deconvolution (v0.2.0).
+checklist for bulk cell-type deconvolution (v0.3.0).
 
 Public API
 ----------
@@ -21,7 +21,7 @@ Hard rules
 4. Cross-dataset alignment infers the identifier kind first; an empty intersection raises.
 5. An injection must be provable via ``diagnose``, otherwise a null result is uninterpretable.
 """
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 
 from .align import (build_symbol_ensembl_map, common_genes, decode_var_group,
                     infer_id_kind, map_labels, read_h5ad_var, to_ensembl)
@@ -46,3 +46,6 @@ __all__ = [
     "annotation_column_mix", "gene_dropout", "replace_columns", "blend_genes",
     "diagnose", "LADDER", "__version__",
 ]
+
+from .probability import rank_cutoff, sustained_probability_boundary, few_point_boundary, evaluate_detection
+__all__ += ["rank_cutoff", "sustained_probability_boundary", "few_point_boundary", "evaluate_detection"]

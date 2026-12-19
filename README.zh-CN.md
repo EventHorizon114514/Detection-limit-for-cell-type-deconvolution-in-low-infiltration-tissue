@@ -15,7 +15,7 @@ floor, an analytic boundary, and what actually moves them*（低浸润组织中�
 ## 安装
 
 ```bash
-pip install "git+https://github.com/EventHorizon114514/Detection-limit-for-cell-type-deconvolution-in-low-infiltration-tissue.git@v0.2.0"
+pip install "git+https://github.com/EventHorizon114514/Detection-limit-for-cell-type-deconvolution-in-low-infiltration-tissue.git@v0.3.0"
 ```
 
 或从本地源码安装：
@@ -169,3 +169,20 @@ R 侧需要 `jsonlite`；所有注入函数都接受显式 `pairs` / `mask`，�
 ## 许可
 
 MIT，见 `LICENSE`。
+
+## 0.3.0 — 概率校准
+
+新增 `rank_cutoff`、`sustained_probability_boundary`、`few_point_boundary` 和
+`evaluate_detection`，输入为 0–1 比例，使用独立的校准与验证供体。输出包括经验假阳性率、
+候选 LoD/LoQ、供体 bootstrap 区间和每个供体空白样本任意阳性事件概率的 exact 上置信界。
+有限的候选下限本身不足以证明假阳性率控制达标。
+
+CLI 示例（输入列 fold、donor、role=cal/test、level、estimate_cell、target、method）：
+
+```
+python -m floorDecon probability --gradient predictions.csv --out probability --group-cols target,method
+```
+
+既有 C2 和 p* API 保留。校准与验证阶段的每个供体均需具有已知空白，验证供体需使用相同且完整的浓度网格。
+跨折参考复用导致依赖时，供体事件上置信界仅作描述性解释。
+R 脚本提供秩阈值、持续概率界限及少点近似，完整的供体级验证功能和 CLI 由 Python 实现。

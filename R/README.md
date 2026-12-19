@@ -15,6 +15,7 @@ fail `R CMD check` with 14 "undocumented objects" warnings, so we publish script
 |---|---|
 | `R/criteria.R` | `null_threshold`, `fit_b`, `pstar`, `ceiling_to_grid`, `sustained_floor` |
 | `R/inject.R` | V2–V6 injections + `diagnose` (explicit `pairs` / `mask`, so results are reproducible across languages) |
+| `probability.R` | `rank_cutoff`, `sustained_probability_boundary`, `few_point_boundary` (unit fractions) |
 | `R/checklist.R` | `ITEMS`, `compliance_index`, `score_report` |
 | `tests/make_parity_data.py` | exports inputs and the Python-side expected values to `tests/parity_data.json` |
 | `tests/test-parity.R` | recomputes them in R and compares (tolerance 1e-10) |
@@ -26,6 +27,7 @@ fail `R CMD check` with 14 "undocumented objects" warnings, so we publish script
 source("R/R/criteria.R")
 source("R/R/inject.R")
 source("R/R/checklist.R")
+source("R/probability.R")
 
 thr <- null_threshold(est0)               # one-sided 95% bound at truth 0
 b   <- fit_b(est_pos, pos_fraction)       # truth as fractions, not percentages

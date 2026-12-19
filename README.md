@@ -18,8 +18,10 @@ package plus the archived grid tables.
 
 ## Install
 
+Install the versioned probability-calibration release from GitHub:
+
 ```bash
-pip install "git+https://github.com/EventHorizon114514/Detection-limit-for-cell-type-deconvolution-in-low-infiltration-tissue.git@v0.2.0"
+pip install "git+https://github.com/EventHorizon114514/Detection-limit-for-cell-type-deconvolution-in-low-infiltration-tissue.git@v0.3.0"
 ```
 
 Or from a local checkout:
@@ -179,3 +181,22 @@ result is reproducible without sharing a random seed across languages.
 ## License
 
 MIT. See `LICENSE`.
+
+## 0.3.0 — probability calibration
+
+New functions `rank_cutoff`, `sustained_probability_boundary`, `few_point_boundary`
+and `evaluate_detection` operate on unit fractions and independent calibration/test
+donors. Outputs include empirical false-positive rate, candidate LoD/LoQ,
+donor-bootstrap intervals and an exact upper confidence bound for the probability
+of any positive blank per donor. A finite candidate is not evidence of calibrated
+FPR by itself.
+
+CLI example (fold, donor, role=cal/test, level, estimate_cell, target, method):
+
+```
+python -m floorDecon probability --gradient predictions.csv --out probability --group-cols target,method
+```
+
+Legacy C2 and p* retain their original API. Every calibration and validation donor must provide a known blank, and validation donors must share a complete concentration grid. Cross-fold donor-event bounds are descriptive when reference reuse induces dependence.
+The R supplement provides rank cutoff, sustained probability boundary and local
+few-point approximation; the full donor-level evaluator and CLI are in Python.

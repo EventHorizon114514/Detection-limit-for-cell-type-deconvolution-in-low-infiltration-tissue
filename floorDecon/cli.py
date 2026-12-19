@@ -81,6 +81,36 @@ def _cmd_selftest(a):
     return run()
 
 
+def _cmd_probability(a):
+    from .probability import evaluate_detection
+    df = pd.read_csv(a.gradient)
+    required = {"role", "fold", "donor", "level", a.est_col}
+    if not required <= set(df.columns):
+        raise SystemExit(f"probability requires {sorted(required)}")
+    df = df.rename(columns={a.est_col:"estimate"})
+    if not set(df.role) <= {"cal","test"}:
+        raise SystemExit("role must be cal or test")
+    keys = a.group_cols.split(",") if a.group_cols else []
+    groups = df.groupby(keys, dropna=False) if keys else [((), df)]
+    summary, curves, thresholds = [], [], []
+    for key, g in groups:
+        if not isinstance(key, tuple):
+            key=(key,)
+        meta=dict(zip(keys,key))
+        result=evaluate_detection(g[g.role=="cal"],g[g.role=="test"],alpha=a.alpha,
+            power=a.power,abs_tol=a.abs_tol,rel_tol=a.rel_tol,policy=a.policy,bootstrap=a.bootstrap)
+        curve=result.pop("curves")
+        cutoff=result.pop("thresholds")
+        summary.append({**meta,**result})
+        if len(curve):
+            curves.append(curve.assign(**meta))
+        thresholds.append(cutoff.assign(**meta))
+    pd.DataFrame(summary).to_csv(a.out+"-summary.csv",index=False)
+    (pd.concat(curves,ignore_index=True) if curves else pd.DataFrame()).to_csv(a.out+"-curves.csv",index=False)
+    pd.concat(thresholds,ignore_index=True).to_csv(a.out+"-thresholds.csv",index=False)
+    print(f"wrote {len(summary)} groups to {a.out}-summary.csv")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="floorDecon")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -114,6 +144,19 @@ def main(argv=None):
 
     s = sub.add_parser("selftest", help="built-in self-test")
     s.set_defaults(func=_cmd_selftest)
+
+    q = sub.add_parser("probability", help="independent calibration/test probability evaluation")
+    q.add_argument("--gradient", required=True)
+    q.add_argument("--out", required=True, help="output file prefix")
+    q.add_argument("--group-cols", default="target,method")
+    q.add_argument("--est-col", default="estimate_cell")
+    q.add_argument("--alpha", type=float, default=.05)
+    q.add_argument("--power", type=float, default=.90)
+    q.add_argument("--abs-tol", type=float, default=.001)
+    q.add_argument("--rel-tol", type=float, default=.25)
+    q.add_argument("--policy", choices=["pooled","donor_rank_max"], default="pooled")
+    q.add_argument("--bootstrap", type=int, default=500)
+    q.set_defaults(func=_cmd_probability)
 
     a = ap.parse_args(argv)
     return a.func(a)
